@@ -31,14 +31,14 @@ function renderSummary(snaps) {
   const box = $("summary");
   if (snaps.length === 0) return; // 初期メッセージのまま
   const latest = snaps[snaps.length - 1];
-  const totalLikes = (latest.articles || []).reduce((s, a) => s + (a.likes || 0), 0);
+  const ov = latest.overview || {};
   box.innerHTML = "";
   const stat = document.createElement("div");
   stat.className = "stat";
   const items = [
     [latest.followers ?? "—", "フォロワー"],
-    [(latest.articles || []).length || "—", "記録記事数"],
-    [totalLikes || "—", "スキ合計"]
+    [ov.views ?? "—", `ビュー${ov.period ? "(" + ov.period + ")" : ""}`],
+    [ov.likes ?? "—", "スキ"]
   ];
   for (const [num, lbl] of items) {
     const d = document.createElement("div");
@@ -55,7 +55,7 @@ function renderList(snaps) {
   if (snaps.length === 0) {
     const p = document.createElement("p");
     p.className = "hint";
-    p.textContent = "まだ記録がありません。note.com を開いてください。";
+    p.textContent = "まだ記録がありません。note のダッシュボードかプロフィールを開いてください。";
     list.appendChild(p);
     return;
   }
@@ -66,23 +66,26 @@ function renderList(snaps) {
     const kv = document.createElement("div"); kv.className = "kv";
     const parts = [];
     if (s.followers != null) parts.push(`フォロワー ${s.followers}`);
+    if (s.overview) parts.push(`ビュー ${s.overview.views ?? "—"} / コメント ${s.overview.comments ?? "—"} / スキ ${s.overview.likes ?? "—"}${s.overview.period ? "（" + s.overview.period + "）" : ""}`);
     if (s.articles) parts.push(`記事 ${s.articles.length}件`);
-    kv.textContent = parts.join(" / ") || "(データなし)";
+    kv.textContent = parts.join(" ｜ ") || "(データなし)";
     div.appendChild(date); div.appendChild(kv);
     list.appendChild(div);
   }
 }
 
-// スナップショット→CSV（1行 = 日付×記事。フォロワーは日付行に展開）
+// スナップショット→CSV（1行 = 日付×記事。記事がない日は日付行のみ）
 function snapshotsToCSV(snaps) {
-  const rows = [["日付", "フォロワー", "記事タイトル", "ビュー", "コメント", "スキ"]];
+  const rows = [["日付", "フォロワー", "全体ビュー", "全体コメント", "全体スキ", "集計期間", "記事タイトル", "ビュー", "コメント", "スキ"]];
   for (const s of snaps) {
+    const ov = s.overview || {};
+    const base = [s.date, s.followers ?? "", ov.views ?? "", ov.comments ?? "", ov.likes ?? "", ov.period ?? ""];
     if (!s.articles || s.articles.length === 0) {
-      rows.push([s.date, s.followers ?? "", "", "", "", ""]);
+      rows.push([...base, "", "", "", ""]);
       continue;
     }
     for (const a of s.articles) {
-      rows.push([s.date, s.followers ?? "", a.title, a.views ?? "", a.comments ?? "", a.likes ?? ""]);
+      rows.push([...base, a.title, a.views ?? "", a.comments ?? "", a.likes ?? ""]);
     }
   }
   return toCSV(rows);
