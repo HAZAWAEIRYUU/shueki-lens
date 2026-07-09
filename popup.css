@@ -6,12 +6,18 @@ header b { flex: 1; font-size: 14px; }
 .box { padding: 10px 12px; border-bottom: 1px solid #3a3a42; }
 .hint { color: #9aa0aa; font-size: 11px; margin: 0; }
 .rowhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.btns { display: flex; gap: 6px; margin-top: 8px; }
 button.b { padding: 5px 8px; border: 1px solid #3a3a42; background: #26262b; color: #ececf1; border-radius: 7px; cursor: pointer; font-size: 12px; }
 button.b:hover { border-color: #7c3aed; }
-.list { max-height: 260px; overflow: auto; }
+button.b.primary { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.list { max-height: 200px; overflow: auto; }
 .snap { padding: 6px 0; border-bottom: 1px dashed #3a3a42; }
 .snap .date { font-weight: 700; }
 .snap .kv { color: #9aa0aa; margin-top: 2px; }
 .stat { display: flex; gap: 12px; margin-top: 8px; }
 .stat .num { font-size: 18px; font-weight: 700; }
 .stat .lbl { color: #9aa0aa; font-size: 10px; }
+.chart { margin-top: 8px; }
+.chart .clabel { color: #9aa0aa; font-size: 10px; margin-bottom: 2px; }
+.chart svg { display: block; background: #26262b; border-radius: 6px; }
+.chart .axis { fill: #9aa0aa; font-size: 9px; }
