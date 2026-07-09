@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <b>📈 収益レンズ</b>
+    <span id="proTag" class="tag">無料</span>
+  </header>
+
+  <section id="summary" class="box">
+    <p class="hint">note のダッシュボード（アクセス状況）やプロフィールを開くと、その日のデータが自動で記録されます。</p>
+  </section>
+
+  <section class="box">
+    <div class="rowhead">
+      <b>記録済みスナップショット</b>
+      <button id="exportCsv" class="b">CSVダウンロード</button>
+    </div>
+    <div id="snapList" class="list"></div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

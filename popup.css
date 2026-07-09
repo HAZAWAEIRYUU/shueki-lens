@@ -1,0 +1,17 @@
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { width: 340px; margin: 0; background: #1b1b1e; color: #ececf1; font-size: 12px; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #3a3a42; }
+header b { flex: 1; font-size: 14px; }
+.tag { font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #7c3aed; color: #fff; }
+.box { padding: 10px 12px; border-bottom: 1px solid #3a3a42; }
+.hint { color: #9aa0aa; font-size: 11px; margin: 0; }
+.rowhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+button.b { padding: 5px 8px; border: 1px solid #3a3a42; background: #26262b; color: #ececf1; border-radius: 7px; cursor: pointer; font-size: 12px; }
+button.b:hover { border-color: #7c3aed; }
+.list { max-height: 260px; overflow: auto; }
+.snap { padding: 6px 0; border-bottom: 1px dashed #3a3a42; }
+.snap .date { font-weight: 700; }
+.snap .kv { color: #9aa0aa; margin-top: 2px; }
+.stat { display: flex; gap: 12px; margin-top: 8px; }
+.stat .num { font-size: 18px; font-weight: 700; }
+.stat .lbl { color: #9aa0aa; font-size: 10px; }
