@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "収益レンズ",
   "version": "0.1.0",
-  "description": "noteのフォロワー推移・記事別ビュー/スキを毎日自動記録して振り返れる、note販売者向け分析ツール。",
+  "description": "note販売者の収益ダッシュボード。フォロワー推移・記事別ビュー/スキ・売上を毎日自動記録し、昨日からの変化が一目でわかる。",
 
   "permissions": [
     "storage"
